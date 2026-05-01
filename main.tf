@@ -17,6 +17,12 @@ provider "aws" {
   region = var.aws_region
 }
 
+# ACM certificates for CloudFront must be in us-east-1
+provider "aws" {
+  alias  = "us_east_1"
+  region = "us-east-1"
+}
+
 provider "github" {
   owner = var.github_org
   token = var.github_token
@@ -56,6 +62,20 @@ module "rds" {
   db_name               = var.db_name
   db_username           = var.db_username
   db_password           = var.db_password
+}
+
+module "cloudfront" {
+  source = "./modules/cloudfront"
+
+  providers = {
+    aws           = aws
+    aws.us_east_1 = aws.us_east_1
+  }
+
+  project_name = var.project_name
+  environment  = var.environment
+  eb_cname     = module.elasticbeanstalk.eb_cname
+  domain_name  = var.domain_name
 }
 
 module "elasticbeanstalk" {

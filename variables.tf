@@ -97,3 +97,10 @@ variable "github_token" {
   type        = string
   sensitive   = true
 }
+
+# CloudFront / ACM
+variable "domain_name" {
+  description = "Custom domain for the API — leave empty to use the CloudFront default domain with its own HTTPS cert"
+  type        = string
+  default     = ""
+}

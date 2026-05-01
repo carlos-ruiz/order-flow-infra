@@ -1,3 +1,13 @@
+output "cloudfront_domain" {
+  description = "CloudFront domain — use this as your API base URL instead of the EB URL"
+  value       = module.cloudfront.cloudfront_domain
+}
+
+output "acm_dns_validation_records" {
+  description = "Add these CNAME records to your DNS provider to activate the ACM certificate (only needed when domain_name is set)"
+  value       = module.cloudfront.acm_dns_validation_records
+}
+
 output "eb_url" {
   description = "Elastic Beanstalk environment URL"
   value       = module.elasticbeanstalk.eb_cname
